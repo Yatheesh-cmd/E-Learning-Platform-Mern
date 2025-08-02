@@ -67,15 +67,15 @@ function StudentDashboard() {
   }
 
   return (
-    <div className="min-h-screen p-6 lg:p-8">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome back, Student!</h1>
-        <p className="text-gray-600 text-lg">Track your progress and continue learning</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Welcome back, Student!</h1>
+        <p className="text-gray-600 text-base sm:text-lg">Track your progress and continue learning</p>
       </motion.div>
 
       {/* Stats */}
@@ -83,7 +83,7 @@ function StudentDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8"
       >
         {stats.map((stat, index) => {
           const Icon = stat.icon;
@@ -93,15 +93,15 @@ function StudentDashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 + index * 0.1 }}
-              className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100"
+              className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-100"
             >
               <div className="flex items-center">
-                <div className={`w-12 h-12 bg-gradient-to-r ${stat.color} rounded-xl flex items-center justify-center mr-4`}>
-                  <Icon className="w-6 h-6 text-white" />
+                <div className={`w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r ${stat.color} rounded-xl flex items-center justify-center mr-3 sm:mr-4`}>
+                  <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                  <p className="text-gray-600 text-sm">{stat.label}</p>
+                  <p className="text-xl sm:text-2xl font-bold text-gray-900">{stat.value}</p>
+                  <p className="text-gray-600 text-xs sm:text-sm">{stat.label}</p>
                 </div>
               </div>
             </motion.div>
@@ -114,19 +114,19 @@ function StudentDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-8"
+        className="bg-white rounded-2xl shadow-lg border border-gray-100 p-4 sm:p-6 mb-8"
       >
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Quick Actions</h2>
-        <div className="flex flex-wrap gap-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+        <div className="flex flex-wrap gap-3 sm:gap-4">
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             <Link 
               to="/courses" 
-              className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-xl"
+              className="inline-flex items-center px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-xl w-full sm:w-auto"
             >
-              <FiBookOpen className="w-5 h-5 mr-2" />
+              <FiBookOpen className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
               Browse Courses
             </Link>
           </motion.div>
@@ -136,28 +136,28 @@ function StudentDashboard() {
           >
             <Link 
               to="/courses" 
-              className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-xl"
+              className="inline-flex items-center px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-xl w-full sm:w-auto"
             >
-              <FiTarget className="w-5 h-5 mr-2" />
+              <FiTarget className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
               Set Goals
             </Link>
           </motion.div>
         </div>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
         {/* Enrolled Courses */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6"
+          className="bg-white rounded-2xl shadow-lg border border-gray-100 p-4 sm:p-6"
         >
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">Enrolled Courses</h2>
+          <div className="flex items-center justify-between mb-4 sm:mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Enrolled Courses</h2>
             <div className="flex items-center space-x-2 text-gray-600">
-              <FiBookOpen className="w-5 h-5" />
-              <span>{courses.length} courses</span>
+              <FiBookOpen className="w-4 sm:w-5 h-4 sm:h-5" />
+              <span className="text-sm sm:text-base">{courses.length} courses</span>
             </div>
           </div>
           
@@ -169,11 +169,11 @@ function StudentDashboard() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + index * 0.1 }}
-                  className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-4 border border-gray-200 hover:shadow-md transition-all duration-200"
+                  className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-3 sm:p-4 border border-gray-200 hover:shadow-md transition-all duration-200"
                 >
-                  <div className="flex items-start space-x-4">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:space-x-4 space-y-3 sm:space-y-0">
                     {course.thumbnail && (
-                      <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden flex-shrink-0">
                         <img
                           src={course.thumbnail}
                           alt={course.title}
@@ -182,25 +182,25 @@ function StudentDashboard() {
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1 truncate">
+                      <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 truncate">
                         {course.title}
                       </h3>
-                      <p className="text-gray-600 text-sm mb-2 line-clamp-2">
+                      <p className="text-gray-600 text-xs sm:text-sm mb-2 line-clamp-2">
                         {course.description}
                       </p>
-                      <p className="text-gray-700 text-sm font-medium mb-2">Progress Tracking</p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-4 text-sm text-gray-600">
+                      <p className="text-gray-700 text-xs sm:text-sm font-medium mb-2">Progress Tracking</p>
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-600">
                           <div className="flex items-center space-x-1">
-                            <FiUser className="w-4 h-4" />
+                            <FiUser className="w-3 sm:w-4 h-3 sm:h-4" />
                             <span>{course.instructor?.username || 'Unknown'}</span>
                           </div>
                           <div className="flex items-center space-x-1">
-                            <FiStar className="w-4 h-4 text-yellow-500" />
+                            <FiStar className="w-3 sm:w-4 h-3 sm:h-4 text-yellow-500" />
                             <span>4.8</span>
                           </div>
                         </div>
-                        <div className="flex items-center space-x-2">
+                        <div className="flex items-center justify-between sm:justify-end sm:space-x-4 w-full sm:w-auto">
                           <div className="text-right">
                             <p className="text-sm font-semibold text-gray-900">{course.progress.toFixed(1)}%</p>
                             <p className="text-xs text-gray-500">Complete</p>
@@ -208,12 +208,13 @@ function StudentDashboard() {
                           <motion.div
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
+                            className="w-full sm:w-auto mt-3 sm:mt-0"
                           >
                             <Link 
                               to={`/courses/${course._id}`}
-                              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 flex items-center space-x-1"
+                              className="w-full sm:w-auto inline-flex justify-center items-center bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-4 sm:px-6 py-3 sm:py-2.5 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base min-h-[48px]"
                             >
-                              <FiPlay className="w-4 h-4" />
+                              <FiPlay className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
                               <span>Continue</span>
                             </Link>
                           </motion.div>
@@ -223,13 +224,13 @@ function StudentDashboard() {
                   </div>
                   
                   {/* Progress Bar */}
-                  <div className="mt-3">
-                    <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div className="mt-3 sm:mt-4">
+                    <div className="w-full bg-gray-200 rounded-full h-2 sm:h-3">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${course.progress}%` }}
                         transition={{ delay: 0.5 + index * 0.1, duration: 1 }}
-                        className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full"
+                        className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 sm:h-3 rounded-full"
                       />
                     </div>
                   </div>
@@ -242,20 +243,20 @@ function StudentDashboard() {
               animate={{ opacity: 1 }}
               className="text-center py-12"
             >
-              <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FiBookOpen className="w-12 h-12 text-gray-400" />
+              <div className="w-20 sm:w-24 h-20 sm:h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FiBookOpen className="w-10 sm:w-12 h-10 sm:h-12 text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No enrolled courses</h3>
-              <p className="text-gray-600 mb-4">Start your learning journey by enrolling in courses</p>
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">No enrolled courses</h3>
+              <p className="text-gray-600 text-sm sm:text-base mb-4">Start your learning journey by enrolling in courses</p>
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
                 <Link 
                   to="/courses"
-                  className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-200"
+                  className="inline-flex items-center px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-200"
                 >
-                  <FiArrowRight className="w-5 h-5 mr-2" />
+                  <FiArrowRight className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
                   Browse Courses
                 </Link>
               </motion.div>
@@ -268,13 +269,13 @@ function StudentDashboard() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6"
+          className="bg-white rounded-2xl shadow-lg border border-gray-100 p-4 sm:p-6"
         >
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">Notifications</h2>
+          <div className="flex items-center justify-between mb-4 sm:mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Notifications</h2>
             <div className="flex items-center space-x-2 text-gray-600">
-              <FiBell className="w-5 h-5" />
-              <span>{notifications.length} notifications</span>
+              <FiBell className="w-4 sm:w-5 h-4 sm:h-5" />
+              <span className="text-sm sm:text-base">{notifications.length} notifications</span>
             </div>
           </div>
           
@@ -300,11 +301,11 @@ function StudentDashboard() {
               animate={{ opacity: 1 }}
               className="text-center py-12"
             >
-              <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FiBell className="w-12 h-12 text-gray-400" />
+              <div className="w-20 sm:w-24 h-20 sm:h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FiBell className="w-10 sm:w-12 h-10 sm:h-12 text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No notifications</h3>
-              <p className="text-gray-600">You're all caught up! Check back later for updates</p>
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">No notifications</h3>
+              <p className="text-gray-600 text-sm sm:text-base">You're all caught up! Check back later for updates</p>
             </motion.div>
           )}
         </motion.div>

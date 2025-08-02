@@ -93,79 +93,81 @@ function QuizForm({ courseId, lessonId, onQuizCreated, onCancel }) {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-4 mb-6">
-      <h2 className="text-2xl font-semibold mb-4">Add Quiz</h2>
-      <input
-        type="text"
-        placeholder="Quiz Title"
-        value={formQuiz.title}
-        onChange={(e) => setFormQuiz({ ...formQuiz, title: e.target.value })}
-        className="w-full p-2 mb-4 border rounded"
-      />
-      {formQuiz.questions.map((q, index) => (
-        <div key={index} className="mb-4 border-t pt-4">
-          <input
-            type="text"
-            placeholder={`Question ${index + 1}`}
-            value={q.question}
-            onChange={(e) => handleQuestionChange(index, 'question', e.target.value)}
-            className="w-full p-2 mb-2 border rounded"
-          />
-          {q.options.map((opt, optIndex) => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white rounded-lg shadow-md w-full max-w-2xl max-h-[80vh] overflow-y-auto p-6">
+        <h2 className="text-2xl font-semibold mb-4">Add Quiz</h2>
+        <input
+          type="text"
+          placeholder="Quiz Title"
+          value={formQuiz.title}
+          onChange={(e) => setFormQuiz({ ...formQuiz, title: e.target.value })}
+          className="w-full p-2 mb-4 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        {formQuiz.questions.map((q, index) => (
+          <div key={index} className="mb-4 border-t pt-4">
             <input
-              key={optIndex}
               type="text"
-              placeholder={`Option ${optIndex + 1}`}
-              value={opt}
-              onChange={(e) => handleQuestionChange(index, `option-${optIndex}`, e.target.value)}
-              className="w-full p-2 mb-2 border rounded"
+              placeholder={`Question ${index + 1}`}
+              value={q.question}
+              onChange={(e) => handleQuestionChange(index, 'question', e.target.value)}
+              className="w-full p-2 mb-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-          ))}
-          <input
-            type="text"
-            placeholder="Correct Answer"
-            value={q.correctAnswer}
-            onChange={(e) => handleQuestionChange(index, 'correctAnswer', e.target.value)}
-            className="w-full p-2 mb-2 border rounded"
-          />
+            {q.options.map((opt, optIndex) => (
+              <input
+                key={optIndex}
+                type="text"
+                placeholder={`Option ${optIndex + 1}`}
+                value={opt}
+                onChange={(e) => handleQuestionChange(index, `option-${optIndex}`, e.target.value)}
+                className="w-full p-2 mb-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            ))}
+            <input
+              type="text"
+              placeholder="Correct Answer"
+              value={q.correctAnswer}
+              onChange={(e) => handleQuestionChange(index, 'correctAnswer', e.target.value)}
+              className="w-full p-2 mb-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button
+              onClick={() => handleRemoveQuestion(index)}
+              className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition-colors"
+            >
+              Remove Question
+            </button>
+          </div>
+        ))}
+        <button
+          onClick={handleAddQuestion}
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors mb-4"
+        >
+          Add Question
+        </button>
+        <div className="mb-4">
+          <label className="flex items-center">
+            <input
+              type="checkbox"
+              checked={formQuiz.showResultsImmediately}
+              onChange={(e) => setFormQuiz({ ...formQuiz, showResultsImmediately: e.target.checked })}
+              className="mr-2"
+            />
+            Show results immediately
+          </label>
+        </div>
+        <div className="flex justify-end gap-2">
           <button
-            onClick={() => handleRemoveQuestion(index)}
-            className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+            onClick={onCancel}
+            className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 transition-colors"
           >
-            Remove Question
+            Cancel
+          </button>
+          <button
+            onClick={handleSubmit}
+            className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors"
+          >
+            Create Quiz
           </button>
         </div>
-      ))}
-      <button
-        onClick={handleAddQuestion}
-        className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mb-4"
-      >
-        Add Question
-      </button>
-      <div className="mb-4">
-        <label className="flex items-center">
-          <input
-            type="checkbox"
-            checked={formQuiz.showResultsImmediately}
-            onChange={(e) => setFormQuiz({ ...formQuiz, showResultsImmediately: e.target.checked })}
-            className="mr-2"
-          />
-          Show results immediately
-        </label>
-      </div>
-      <div className="flex justify-end gap-2">
-        <button
-          onClick={onCancel}
-          className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
-        >
-          Cancel
-        </button>
-        <button
-          onClick={handleSubmit}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-        >
-          Create Quiz
-        </button>
       </div>
     </div>
   );

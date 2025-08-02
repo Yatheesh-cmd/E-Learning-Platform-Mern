@@ -121,7 +121,6 @@ function Navbar() {
               })}
             </div>
 
-
             <div className="hidden md:flex items-center space-x-4">
               {isAuthenticated ? (
                 <>
@@ -260,12 +259,12 @@ function Navbar() {
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -50 }}
-            className="fixed top-6 right-6 z-50 bg-gradient-to-r from-red-500 to-red-700 text-white px-6 py-4 rounded-lg shadow-2xl flex items-center space-x-3 max-w-sm"
+            className="fixed top-4 sm:top-6 right-4 sm:right-6 z-50 bg-gradient-to-r from-red-500 to-red-700 text-white px-4 sm:px-6 py-3 sm:py-4 rounded-lg shadow-2xl flex items-center space-x-3 w-[calc(100%-2rem)] sm:w-auto max-w-sm"
           >
-            <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 sm:h-6 w-5 sm:w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
-            <span className="text-sm font-medium">Logged out successfully!</span>
+            <span className="text-xs sm:text-sm font-medium">Logged out successfully!</span>
           </motion.div>
         )}
       </AnimatePresence>
